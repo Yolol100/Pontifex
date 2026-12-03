@@ -423,20 +423,6 @@ class SoapClient
     }
 
     /**
-     * Masks a given hash for logging purposes.
-     *
-     * @param string $hash The hash to mask.
-     * @return string
-     */
-    private function maskHash(string $hash): string
-    {
-        if (empty($hash)) {
-            return '';
-        }
-        return substr($hash, 0, 1) . '...' . substr($hash, -1);
-    }
-
-    /**
      * Publieke debug-helper voor logging vanuit je knop
      *
      * @param bool $do_ping
