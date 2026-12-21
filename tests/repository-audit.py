@@ -108,7 +108,7 @@ def file_checks(root: Path, allpaths: set[str]) -> list[dict]:
             })
             checks.append({
                 "id": "composer-php-floor",
-                "status": "pass" if obj.get("require", {}).get("php") == "^8.1" else "review",
+                "status": "pass" if obj.get("require", {}).get("php") == ">=8.2" else "review",
                 "detail": f"Composer PHP constraint: {obj.get('require', {}).get('php')}",
             })
     main_php = root / "pontifex-oi.php"
