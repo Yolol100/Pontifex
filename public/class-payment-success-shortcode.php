@@ -68,7 +68,7 @@ class PaymentSuccessShortcode {
     /**
      * Retrieve the Mollie payment. Kept overridable for isolated runtime tests.
      */
-    protected static function fetch_payment(string $payment_id): ?\\Mollie\\Api\\Resources\\Payment {
+    protected static function fetch_payment(string $payment_id): ?\Mollie\Api\Resources\Payment {
         return PaymentHelpers::get_mollie_payment($payment_id);
     }
 
@@ -101,7 +101,7 @@ class PaymentSuccessShortcode {
         }
 
         $payment_status = $payment->status ?? '';
-        $status = strtolower($payment_status instanceof \\Mollie\\Api\\Types\\PaymentStatus
+        $status = strtolower($payment_status instanceof \Mollie\Api\Types\PaymentStatus
             ? $payment_status->value
             : (is_string($payment_status) ? $payment_status : ''));
         error_log('[Pontifex OI] Payment lookup completed; status=' . sanitize_key($status));
