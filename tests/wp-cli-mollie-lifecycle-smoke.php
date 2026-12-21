@@ -19,15 +19,15 @@ class PontifexSmokePayment {
 }
 // Exercise the public payment-success renderer with the real Mollie v4 enum.
 require_once PONTIFEX_OI_PATH . 'public/class-payment-success-shortcode.php';
-class PontifexEnumStatusPaymentSuccessShortcode extends \\PontifexOI\\PublicPart\\PaymentSuccessShortcode {
-    public static ?\\Mollie\\Api\\Resources\\Payment $fixture = null;
+class PontifexEnumStatusPaymentSuccessShortcode extends \PontifexOI\PublicPart\PaymentSuccessShortcode {
+    public static ?\Mollie\Api\Resources\Payment $fixture = null;
 
-    protected static function fetch_payment(string $payment_id): ?\\Mollie\\Api\\Resources\\Payment {
+    protected static function fetch_payment(string $payment_id): ?\Mollie\Api\Resources\Payment {
         return self::$fixture;
     }
 }
-$enum_payment = new \\Mollie\\Api\\Resources\\Payment(new \\Mollie\\Api\\MollieApiClient());
-$enum_payment->status = \\Mollie\\Api\\Types\\PaymentStatus::Paid;
+$enum_payment = new \Mollie\Api\Resources\Payment(new \Mollie\Api\MollieApiClient());
+$enum_payment->status = \Mollie\Api\Types\PaymentStatus::Paid;
 $enum_payment->paidAt = gmdate(DATE_ATOM);
 $enum_payment->_links = (object) [];
 PontifexEnumStatusPaymentSuccessShortcode::$fixture = $enum_payment;
