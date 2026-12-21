@@ -17,6 +17,36 @@ class PontifexSmokePayment {
     public function hasRefunds(): bool { return $this->refund; }
     public function hasChargebacks(): bool { return $this->chargeback; }
 }
+// Exercise the public payment-success renderer with the real Mollie v4 enum.
+require_once PONTIFEX_OI_PATH . 'public/class-payment-success-shortcode.php';
+class PontifexEnumStatusPaymentSuccessShortcode extends \PontifexOI\PublicPart\PaymentSuccessShortcode {
+    public static ?\Mollie\Api\Resources\Payment $fixture = null;
+
+    protected static function fetch_payment(string $payment_id): ?\Mollie\Api\Resources\Payment {
+        return self::$fixture;
+    }
+}
+$enum_payment = new \Mollie\Api\Resources\Payment(new \Mollie\Api\MollieApiClient());
+$enum_payment->status = \Mollie\Api\Types\PaymentStatus::Paid;
+$enum_payment->paidAt = gmdate(DATE_ATOM);
+$enum_payment->_links = (object) [];
+PontifexEnumStatusPaymentSuccessShortcode::$fixture = $enum_payment;
+$enum_token = 'pontifex_enum_status_' . bin2hex(random_bytes(8));
+set_transient('mollie_payment_id_for_token_' . $enum_token, 'tr_enum_status', MINUTE_IN_SECONDS);
+$previous_get = $_GET;
+try {
+    $_GET = ['order_token' => $enum_token];
+    $enum_confirmation = PontifexEnumStatusPaymentSuccessShortcode::render([]);
+} finally {
+    $_GET = $previous_get;
+    delete_transient('mollie_payment_id_for_token_' . $enum_token);
+}
+if (strpos($enum_confirmation, 'Betaling ontvangen') === false
+    || strpos($enum_confirmation, 'We hebben je betaling bevestigd.') === false
+    || strpos($enum_confirmation, 'Betaling nog niet bevestigd') !== false) {
+    throw new RuntimeException('Mollie v4 PaymentStatus enum must render the confirmed payment-success message.');
+}
+
 $scenarios = [
     [[true, false, false], [], 'process'],
     [[true, false, false], ['complete' => true], 'already_complete'],
