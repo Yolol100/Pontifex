@@ -3,7 +3,7 @@ Contributors: andrewbaeten
 Tags: pontifex, inschrijven, examens, soap api, planning, registratie, mollie, shortcodes
 Requires at least: 6.0
 Tested up to: 7.1
-Requires PHP: 8.1
+Requires PHP: 8.2
 Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -59,11 +59,11 @@ Candidate and payment details are stored by WordPress for processing. Admins can
 == Requirements ==
 
 * WordPress 6.0 or newer.
-* PHP 8.1 or newer.
+* PHP 8.2 or newer.
 * Valid Pontifex API credentials for live planning calls.
 * Mollie credentials plus the Composer payment dependency for Mollie-enabled flows.
 
-The repository compatibility workflow verifies clean activation on WordPress 6.0 / PHP 8.1 and WordPress 7.1 / PHP 8.3.
+The repository compatibility workflow verifies clean activation on WordPress 6.0 / PHP 8.2 and WordPress 7.1 / PHP 8.3.
 
 == Changelog ==
 

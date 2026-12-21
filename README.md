@@ -22,7 +22,7 @@ The current plugin release is `1.0.1`.
 ## Requirements
 
 - WordPress 6.0 or newer.
-- PHP 8.1 or newer.
+- PHP 8.2 or newer.
 - Valid Pontifex API credentials for live planning calls.
 - Mollie credentials and the Composer dependency `mollie/mollie-api-php` for payment paths.
 
@@ -79,7 +79,7 @@ The [15 October 2026 WordPress code audit](docs/WORDPRESS-AUDIT-2026-10-15.md) r
 
 **Registration boundary:** `includes/api/class-soap-client.php::sendRegistration()` is documented in its code as an intentional no-op: it returns success but does not send an outbound registration. The webhook still names that stage `soap_sent`. Whether Pontifex should receive registrations is a business-contract question, not established by this repository. **A paid Mollie transaction is not proof of a registration in Pontifex.** If outbound registration is required, implement it against the verified vendor SOAP contract and staging tests; if registrations are meant to remain local, remove the misleading stage after compatibility testing.
 
-The merged phases 1-2 contain privacy/HTML-escaping improvements, protected CSV export, typed public REST/AJAX filters, reduced global mail side effects and SOAP tracing disabled by default. A clean WordPress CI regression exposed that the exam catalog could be missing from PHP globals and return a zero price; the catalog initialization was corrected and pricing/VAT tests now guard this behavior. Phase 3 adds durable webhook stage flags, local order recovery, strict server-side buyer validation, tested single-site uninstall cleanup, and Composer PHP 8.1/classmap alignment. This is not proof of live payment or SOAP success. Additional work is still required for concurrency-safe delivery reconciliation, Composer release packaging, WPCS, and full browser/provider staging tests. Existing shortcode names, REST routes, option keys, and database structures must remain compatible unless a tested migration explicitly changes them.
+The merged phases 1-2 contain privacy/HTML-escaping improvements, protected CSV export, typed public REST/AJAX filters, reduced global mail side effects and SOAP tracing disabled by default. A clean WordPress CI regression exposed that the exam catalog could be missing from PHP globals and return a zero price; the catalog initialization was corrected and pricing/VAT tests now guard this behavior. Phase 3 adds durable webhook stage flags, local order recovery, strict server-side buyer validation, tested single-site uninstall cleanup, and Composer PHP 8.2 minimum and Mollie 4.3/classmap alignment. This is not proof of live payment or SOAP success. Additional work is still required for concurrency-safe delivery reconciliation, Composer release packaging, WPCS, and full browser/provider staging tests. Existing shortcode names, REST routes, option keys, and database structures must remain compatible unless a tested migration explicitly changes them.
 
 ## Release and testing gates
 

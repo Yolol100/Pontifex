@@ -65,6 +65,13 @@ class PaymentSuccessShortcode {
         return ob_get_clean();
     }
 
+    /**
+     * Retrieve the Mollie payment. Kept overridable for isolated runtime tests.
+     */
+    protected static function fetch_payment(string $payment_id): ?\Mollie\Api\Resources\Payment {
+        return PaymentHelpers::get_mollie_payment($payment_id);
+    }
+
     public static function render($atts) {
         $raw_token = $_GET['order_token'] ?? '';
         $order_token = is_string($raw_token)
@@ -87,13 +94,16 @@ class PaymentSuccessShortcode {
         }
 
         error_log('[Pontifex OI] Payment lookup started.');
-        $payment = PaymentHelpers::get_mollie_payment((string) $mollie_payment_id);
+        $payment = static::fetch_payment((string) $mollie_payment_id);
         if (!$payment) {
             error_log('[Pontifex OI] Payment lookup failed.');
             return self::render_unverified();
         }
 
-        $status = strtolower((string) ($payment->status ?? ''));
+        $payment_status = $payment->status ?? '';
+        $status = strtolower($payment_status instanceof \Mollie\Api\Types\PaymentStatus
+            ? $payment_status->value
+            : (is_string($payment_status) ? $payment_status : ''));
         error_log('[Pontifex OI] Payment lookup completed; status=' . sanitize_key($status));
 
         $is_paid = method_exists($payment, 'isPaid') && $payment->isPaid();
