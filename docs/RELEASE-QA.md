@@ -8,7 +8,7 @@
 
 | Scenario | Verwacht | Bewijsbron |
 |---|---|---|
-| PHP 8.1 + WordPress 6.0 | Bootstrap, PHP lint en WordPress-activatie zonder plugin errors | GitHub Actions run op exacte head-SHA |
+| PHP 8.2 + WordPress 6.0 (new minimum) | Bootstrap, PHP lint en WordPress-activatie zonder plugin errors | GitHub Actions run op exacte head-SHA |
 | PHP 8.3 + WordPress 7.1 | Dezelfde checks | GitHub Actions head-SHA |
 | Composer | `validate`, locked `install` en `audit`; echte advisories blokkeren | CI job |
 | JS-syntax en XSS-fixtures | Ongeldige syntax/injectie faalt | `node --check`, `tests/js-render-safety-smoke.js` |
@@ -58,3 +58,6 @@
 - [WordPress privacy tools](https://developer.wordpress.org/plugins/privacy/)
 - [WordPress Plugin Check](https://developer.wordpress.org/plugins/developer-tools/helper-plugins/)
 - [Composer Locker content hash](https://github.com/composer/composer/blob/main/src/Composer/Package/Locker.php)
+
+
+**PHP minimum update:** Mollie SDK 4.3.0 requires PHP 8.2. The older PHP 8.1 run above is historical evidence only; current acceptance requires the updated PR-head matrix at PHP 8.2 and PHP 8.3.
