@@ -51,11 +51,13 @@ class Admin {
 			return;
 		}
 		global $wpdb;
-		$like = $wpdb->esc_like('pontifex_reconciliation_') . '%';
+		$reconciliation_like = $wpdb->esc_like('pontifex_reconciliation_') . '%';
+		$review_like = $wpdb->esc_like('pontifex_review_') . '%';
 		$count = (int) $wpdb->get_var(
 			$wpdb->prepare(
-				"SELECT COUNT(*) FROM {$wpdb->options} WHERE option_name LIKE %s",
-				$like
+				"SELECT COUNT(*) FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s",
+				$reconciliation_like,
+				$review_like
 			)
 		);
 		$index_status = get_option('pontifex_oi_order_index_checked', '');

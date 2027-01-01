@@ -118,6 +118,24 @@ if (get_option($pending_key, false) !== false
     || ($review['payment_id'] ?? '') !== $expiring_id) {
     throw new RuntimeException('Expired pending buyer data must be erased, leaving only provider reconciliation.');
 }
+// Expired pending payments must remain visible to an authorized administrator.
+require_once ABSPATH . 'wp-admin/includes/class-wp-screen.php';
+require_once ABSPATH . 'wp-admin/includes/screen.php';
+require_once PONTIFEX_OI_PATH . 'admin/class-admin.php';
+$previous_user_id = get_current_user_id();
+wp_set_current_user(1);
+set_current_screen('toplevel_page_pontifex_oi_main');
+ob_start();
+\PontifexOI\Admin\Admin::get_instance()->render_reconciliation_notice();
+$review_notice = ob_get_clean();
+wp_set_current_user(0);
+ob_start();
+\PontifexOI\Admin\Admin::get_instance()->render_reconciliation_notice();
+$unauthorized_notice = ob_get_clean();
+wp_set_current_user($previous_user_id);
+if (strpos($review_notice, 'Pontifex-betaling') === false || $unauthorized_notice !== '') {
+    throw new RuntimeException('Expired payment review must be visible only to authorized administrators.');
+}
 delete_option('pontifex_review_' . $hash);
 
 if (pontifex_oi_webhook_mail_decision([]) !== 'send'
